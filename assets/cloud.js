@@ -35,5 +35,10 @@ const Cloud = (() => {
   async function comments(id,offset=0){return checked(await db.rpc('list_port_comments_v04',{p_id:id,p_offset:offset}))||[]}
   async function addComment(id,nick,body){return checked(await db.rpc('add_port_comment_v04',{p_id:id,p_nickname:nick,p_body:body}))}
   async function hideComment(id){return checked(await db.rpc('hide_port_comment_v04',{p_id:id}))}
-  return {init,admin,login,logout,onChange,list,write,remove,view,validateImport,communitySession,reactions,vote,comments,addComment,hideComment};
+  async function sendMessage(kind,port,nick,contact,body){return checked(await db.rpc('send_port_message_v06',{p_kind:kind,p_port:port,p_nickname:nick,p_contact:contact,p_body:body}))}
+  async function allComments(cursor){return checked(await db.rpc('admin_comments_v06',{p_before:cursor?.created_at||null,p_cursor:cursor?.id||null}))||[]}
+  async function messages(cursor){return checked(await db.rpc('admin_messages_v06',{p_before:cursor?.created_at||null,p_cursor:cursor?.id||null}))||[]}
+  async function unread(){return Number(checked(await db.rpc('admin_unread_v06'))||0)}
+  async function readMessage(id,read){return checked(await db.rpc('admin_read_message_v06',{p_id:id,p_read:read}))}
+  return {init,admin,login,logout,onChange,list,write,remove,view,validateImport,communitySession,reactions,vote,comments,addComment,hideComment,sendMessage,allComments,messages,unread,readMessage};
 })();

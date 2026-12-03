@@ -1,0 +1,23 @@
+/* PortHub Switch v0.6 — только новые блоки. */
+.ph-inbox-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ph-inbox-nav .button{white-space:normal}
+.ph-unread-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:20px;background:#e53935;color:#fff;font-size:12px;font-weight:700}
+.ph-unread-count.hidden{display:none}
+.ph-contact-page{margin:28px 0 40px}
+.ph-contact-panel{max-width:740px;margin:0 auto}
+.ph-contact-panel h1{margin-top:0}
+.ph-contact-port{padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:#1b2538}
+.ph-inbox-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ph-private-note{font-size:12px;line-height:1.55;margin-bottom:0}
+.ph-admin-inbox{margin-bottom:36px}
+.ph-admin-inbox .sectionhead{flex-wrap:wrap;gap:12px}
+.ph-inbox-item{padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;min-width:0}
+.ph-inbox-item.ph-inbox-unread{border-left:3px solid #e53935;padding-left:12px;background:#e5393508}
+.ph-inbox-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ph-inbox-meta>div{min-width:0;flex:1 1 200px}
+.ph-inbox-meta .button{font-size:12px;padding:6px 10px;white-space:normal;flex:none}
+.ph-inbox-byline{margin-top:5px;font-size:12px}
+.ph-inbox-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin:10px 0 0}
+.ph-inbox-contact{color:var(--muted);font-size:13px;margin:10px 0 0;overflow-wrap:anywhere}
+#ph-inbox-more{margin-top:16px}
+@media(max-width:760px){.ph-inbox-nav .button{font-size:12px;padding:8px 10px}.ph-contact-page{margin-top:16px}.ph-inbox-meta .button{max-width:100%}.ph-inbox-item.ph-inbox-unread{padding-left:8px}}
