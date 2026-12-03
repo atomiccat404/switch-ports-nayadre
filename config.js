@@ -10,7 +10,7 @@ const SITE = {
   // Пример: platformImages: { 'PC': 'assets/pc.svg', 'PlayStation 2': 'assets/ps2.png' },
   platformImages: {
     'Arcade': 'assets/platforms/Arcade.svg',
-    'Android': 'assets/platforms/Android.svg',
+    'Android': 'assets/platforms/Android2.svg',
     'PC': 'assets/platforms/PC.svg',
     'PC Engine': 'assets/platforms/PCE.svg',
      'WEB': 'assets/platforms/WEB.svg',
