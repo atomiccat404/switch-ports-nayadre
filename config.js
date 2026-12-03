@@ -32,7 +32,6 @@ const SITE = {
     'Nintendo GameCube': 'assets/platforms/Nintendo GameCube.svg',
     'Xbox': 'assets/platforms/Xbox.svg',
     'Xbox 360': 'assets/platforms/Xbox 360.svg',
-    'Android': 'assets/platforms/android.png',
     'Game Boy': 'assets/platforms/Game Boy.svg',
     'Game Boy Color': 'assets/platforms/Game Boy Color.svg',
 },
