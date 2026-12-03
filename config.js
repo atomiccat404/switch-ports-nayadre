@@ -23,7 +23,7 @@ const SITE = {
     'PS Vita': 'assets/platforms/psvita.png',
     'Nintendo 64': 'assets/platforms/Nintendo 64.svg',
     'Dreamcast': 'assets/platforms/Dreamcast.svg',
-    'Game Boy Advance': 'assets/platforms/gba.png',
+    'Game Boy Advance': 'assets/platforms/Game Boy.png',
     'Nintendo 3DS': 'assets/platforms/Nintendo 3DS.svg',
     'Super Nintendo': 'assets/platforms/Supe Nintendo.svg',
     'Nintendo DS': 'assets/platforms/Nintendo DS.svg',
