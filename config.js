@@ -18,6 +18,7 @@ const SITE = {
     'Playstation 2': 'assets/platforms/Playstation 2.svg',
     'Playstation 3': 'assets/platforms/Playstation 3.svg',
     'Playstation 4': 'assets/platforms/Playstation 4.svg',
+    'Playstation Vita': 'assets/platforms/Playstation 4.svg',
     'PSP': 'assets/platforms/PSP.svg',
     'Sega 32X': 'assets/platforms/Sega 32X.svg',
     'PS Vita': 'assets/platforms/psvita.png',
