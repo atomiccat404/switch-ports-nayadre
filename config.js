@@ -21,7 +21,7 @@ const SITE = {
     'Playstation Vita': 'assets/platforms/Playstation 4.svg',
     'PSP': 'assets/platforms/PSP.svg',
     'Sega 32X': 'assets/platforms/Sega 32X.svg',
-    'PS Vita': 'assets/platforms/psvita.png',
+    'Sega Saturn': 'assets/platforms/Saturn.svg',
     'Nintendo 64': 'assets/platforms/Nintendo 64.svg',
     'Dreamcast': 'assets/platforms/Dreamcast.svg',
     'Game Boy Advance': 'assets/platforms/Game Boy.svg',
