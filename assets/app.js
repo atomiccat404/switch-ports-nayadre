@@ -23,7 +23,7 @@ const Community = (() => {
 const communityStyle=document.createElement('link');communityStyle.rel='stylesheet';communityStyle.href='assets/community.css?v=04';document.head.append(communityStyle);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=v=>{try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};const imgUrl=v=>/^data:image\/(png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i.test(v||'')?v:safeUrl(v);
-const statuses=['Полноценный порт','Играбельно','В разработке','Техническое демо','Заброшен'];const colors=['#5cdbac','#7cafff','#f1c76c','#f7a46d','#8d9bb0'];const types=['Нативный порт','Фанатский порт','Декомпиляция'];
+const statuses=['Полноценный порт','Играбельно','В разработке','Техническое демо','Заброшен'];const colors=['#5cdbac','#7cafff','#f1c76c','#f7a46d','#8d9bb0'];const types=['Нативный порт','Декомпиляция','Рекомпиляция','Реимплементация','Фанатский порт'];
 let data=[], isAdmin=false, ready=false, authWatching=false;
 let catalogLoaded=false, catalogPending=null, catalogGeneration=0;
 const state={q:'',platform:'',genre:'',sort:'new',filters:false,limit:12};const app=document.getElementById('app');let route='';let routeVersion=0;let editing=null;let coverData='';let toastTimer;
