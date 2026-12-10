@@ -3,6 +3,9 @@
 const SITE = {
   supabaseUrl: 'https://gthrpxjbcykyuvyjaaht.supabase.co',
   supabaseKey: 'sb_publishable_155QBEmvjF4K7RD9Bhm6aQ_clg8o3tH',
+  // Необязательно: HTTPS-адрес бесплатного Cloudflare Worker для публичного кеша.
+  // Оставь пустым до его настройки; админ-панель всегда обращается к Supabase напрямую.
+  publicCacheUrl: '',
   // Пример: icons: { logo: 'assets/my-logo.svg', search: 'assets/search.svg' },
   icons: {
     logo: 'assets/logo.svg',
