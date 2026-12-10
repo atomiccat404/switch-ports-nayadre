@@ -5,7 +5,7 @@ const SITE = {
   supabaseKey: 'sb_publishable_155QBEmvjF4K7RD9Bhm6aQ_clg8o3tH',
   // Необязательно: HTTPS-адрес бесплатного Cloudflare Worker для публичного кеша.
   // Оставь пустым до его настройки; админ-панель всегда обращается к Supabase напрямую.
-  publicCacheUrl: '',
+  publicCacheUrl: 'https://porthub-cache.atomiccat404.workers.dev',
   // Пример: icons: { logo: 'assets/my-logo.svg', search: 'assets/search.svg' },
   icons: {
     logo: 'assets/logo.svg',
