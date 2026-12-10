@@ -35,13 +35,31 @@ const Cloud = (() => {
   async function write(p,previous){
     let cover_path=previous?.cover_path||null,cover_url=previous?.cover_url||'',uploaded=null;
     if(/^data:image\/(webp|png|jpeg);base64,/i.test(p.cover||'')){
-      const blob=await (await fetch(p.cover)).blob();if(blob.size>2*1024*1024)throw Error('Обложка больше 2 МБ');
+      const blob=await (await fetch(p.cover)).blob();if(blob.type!=='image/webp'||blob.size>20000)throw Error('Обложка должна быть WebP до 20 КБ');
       const ext=blob.type==='image/webp'?'webp':blob.type==='image/png'?'png':'jpg';uploaded=`${p.id}/${crypto.randomUUID()}.${ext}`;checked(await db.storage.from(bucket).upload(uploaded,blob,{contentType:blob.type,cacheControl:'2592000'}));cover_path=uploaded;cover_url='';
     } else if(p.cover!==previous?.cover){cover_path=null;cover_url=http(p.cover)||'';}
     const row={id:p.id,title:p.title,author:p.author,repo:p.repo,platform:p.platform,genre:p.genre,type:p.type,status:p.status,description:p.description,install:p.install,cover_path,cover_url,date:p.date,published:p.published,featured:!!p.featured};
     try{if(previous){const r=checked(await db.from('ports').update(row).eq('id',p.id).select('id'));if(r.length!==1)throw Error('Запись не найдена или нет прав')}else checked(await db.from('ports').insert(row));}catch(e){if(uploaded)await db.storage.from(bucket).remove([uploaded]);throw e;}
     invalidateCatalog();
     if(previous?.cover_path&&previous.cover_path!==cover_path){const r=await db.storage.from(bucket).remove([previous.cover_path]);if(r.error)console.warn('Не удалось убрать старую обложку',r.error)}
+  }
+  async function readStoredCover(path){
+    const url=db.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+    const response=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(20000)});
+    if(!response.ok)throw Error('Не удалось получить обложку: HTTP '+response.status);
+    const blob=await response.blob();if(!blob.size||blob.size>20*1024*1024)throw Error('Некорректный размер обложки');return blob;
+  }
+  async function replaceStoredCover(p,blob){
+    if(!p?.cover_path||blob.type!=='image/webp'||!blob.size||blob.size>20000)throw Error('Некорректная обложка');
+    const path=`${p.id}/${crypto.randomUUID()}.webp`;
+    checked(await db.storage.from(bucket).upload(path,blob,{contentType:'image/webp',cacheControl:'2592000'}));
+    // Update only cover fields, and only if nobody has replaced the old cover meanwhile.
+    // On uncertain network errors retain both objects: the update could have been committed.
+    const result=await db.from('ports').update({cover_path:path,cover_url:''}).eq('id',p.id).eq('cover_path',p.cover_path).select('id');
+    if(result.error)throw Error(result.error.message);
+    if(result.data.length!==1){await db.storage.from(bucket).remove([path]);throw Error('Обложка уже изменилась или запись недоступна');}
+    invalidateCatalog();
+    return {cover_path:path,cover_url:'',cover:db.storage.from(bucket).getPublicUrl(path).data.publicUrl};
   }
   async function remove(p){const r=checked(await db.from('ports').delete().eq('id',p.id).select('id'));if(r.length!==1)throw Error('Нет прав или запись не найдена');invalidateCatalog();if(p.cover_path){const result=await db.storage.from(bucket).remove([p.cover_path]);if(result.error)console.warn('Обложка не удалена',result.error)}}
   async function view(id){let visitor;try{visitor=localStorage.getItem('nayadre-visitor');if(!visitor){visitor=crypto.randomUUID();localStorage.setItem('nayadre-visitor',visitor)}}catch{return null}const n=checked(await db.rpc('count_port_view',{p_id:id,p_visitor:visitor}));return n===null?null:Number(n);}
@@ -61,5 +79,5 @@ const Cloud = (() => {
   async function messages(cursor){return checked(await db.rpc('admin_messages_v06',{p_before:cursor?.created_at||null,p_cursor:cursor?.id||null}))||[]}
   async function unread(){return Number(checked(await db.rpc('admin_unread_v06'))||0)}
   async function readMessage(id,read){return checked(await db.rpc('admin_read_message_v06',{p_id:id,p_read:read}))}
-  return {init,admin,login,logout,onChange,list,detail,write,remove,view,validateImport,communitySession,reactions,vote,comments,addComment,hideComment,sendMessage,allComments,messages,unread,readMessage};
+  return {init,admin,login,logout,onChange,list,detail,write,readStoredCover,replaceStoredCover,remove,view,validateImport,communitySession,reactions,vote,comments,addComment,hideComment,sendMessage,allComments,messages,unread,readMessage};
 })();
